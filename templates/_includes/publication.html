@@ -1,0 +1,48 @@
+{% assign summary = paper.content | strip %}
+<article class="paper{% if paper.venue == 'In review' %} manuscript{% endif %}" id="{{ paper.slug | escape }}" data-venue="{{ paper.venue | escape }}">
+  <div class="paper-info">
+    <h3 class="papertitle" lang="en">{% if paper.paper %}<a href="{{ paper.paper | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+    <p class="paper-authors" lang="en">{{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    <div class="paper-venue">
+      <em>{% if paper.venue_en or paper.venue_zh %}<span class="en">{{ paper.venue_en | default: paper.venue | escape }}</span><span class="zh">{{ paper.venue_zh | default: paper.venue | escape }}</span>{% else %}{{ paper.venue | escape }}{% endif %}</em>{% if paper.year %}, <time datetime="{{ paper.year }}">{{ paper.year }}</time>{% endif %}
+    </div>
+    {% assign resources = "paper,arxiv,code,project,dataset,summary,bibtex" | split: "," %}
+    {% assign separator = false %}
+    <div class="paper-links resources">
+      {% for key in resources %}
+        {% if key == "summary" %}
+          {% if summary == empty %}{% continue %}{% endif %}
+        {% elsif paper[key] == nil %}
+          {% continue %}
+        {% endif %}
+        {% if separator %}<span class="separator" aria-hidden="true">/</span>{% endif %}
+        {% assign separator = true %}
+        {% case key %}
+          {% when "summary" %}
+            <button type="button" aria-expanded="false" aria-controls="{{ paper.slug }}-abstract"><span class="en">Summary</span><span class="zh">概述</span></button>
+          {% when "bibtex" %}
+            <button type="button" aria-expanded="false" aria-controls="{{ paper.slug }}-bib">BibTeX</button>
+          {% when "paper" %}
+            <a href="{{ paper.paper | escape }}"><span class="en">Paper</span><span class="zh">论文</span></a>
+          {% when "arxiv" %}
+            <a href="{{ paper.arxiv | escape }}">arXiv</a>
+          {% when "code" %}
+            <a href="{{ paper.code | escape }}"><span class="en">Code</span><span class="zh">代码</span></a>
+          {% when "project" %}
+            <a href="{{ paper.project | escape }}"><span class="en">Project</span><span class="zh">项目主页</span></a>
+          {% when "dataset" %}
+            <a href="{{ paper.dataset | escape }}"><span class="en">Dataset</span><span class="zh">数据集</span></a>
+        {% endcase %}
+      {% endfor %}
+    </div>
+    {% if summary != empty %}
+      <div id="{{ paper.slug }}-abstract" class="abstract" hidden>{{ summary | markdownify }}</div>
+    {% endif %}
+    {% if paper.bibtex %}
+      <div class="citation" id="{{ paper.slug }}-bib" hidden>
+        <button class="copy" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"><span class="en">Copy</span><span class="zh">复制</span></span></button>
+        <pre><code>{{ paper.bibtex | escape }}</code></pre>
+      </div>
+    {% endif %}
+  </div>
+</article>

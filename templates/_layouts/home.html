@@ -1,0 +1,162 @@
+{% assign jobs = site.experience | sort: "order" -%}
+{% assign schools = site.education | sort: "order" -%}
+{% assign papers = site.publications | sort: "order" -%}
+{% assign current = jobs | where: "end", "present" | first -%}
+{% capture title_en %}{{ page.name_en }} ({{ page.name_zh }}){% if current %} | {{ current.name_en | markdownify | strip_html | strip }}{% endif %}{% endcapture -%}
+{% capture title_zh %}{{ page.name_zh }} {{ page.name_en }}{% if current %} | {{ current.name_zh | markdownify | strip_html | strip }}{% endif %}{% endcapture -%}
+<!doctype html>
+<html lang="en" data-theme="{{ page.default_theme | default: 'modern' | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="{{ page.name_en | escape }}">
+  <title data-en="{{ title_en | escape_once }}" data-zh="{{ title_zh | escape_once }}">{{ title_en | escape_once }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="icon" href="data:,">
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get('lang') === 'zh') document.documentElement.lang = 'zh-CN';
+    const layouts = {
+      hugo: ['Hugo Website', 'https://github.com/pmichaillat/hugo-website'],
+      trestles: ['Quarto Trestles', 'https://quarto.org/docs/websites/website-about.html#trestles'],
+      tufte: ['Tufte CSS', 'https://edwardtufte.github.io/tufte-css/'],
+      latex: ['LaTeX.css', 'https://latex.vercel.app/'],
+      barron: ['Jon Barron', 'https://github.com/jonbarron/jonbarron.github.io'],
+      folio: ['al-folio', 'https://alshedivat.github.io/al-folio/'],
+      academic: ['Academic Pages', 'https://academicpages.github.io/'],
+      modern: ['Jekyll', 'https://jekyllrb.com/'],
+      minimal: ['Minimal Light', 'https://minimal-light-theme.yliu.me/'],
+      blox: ['Hugo Blox Academic', 'https://github.com/HugoBlox/hugo-theme-academic-cv'],
+      jemdoc: ['jemdoc', 'https://github.com/jem/jemdoc'],
+      luo: ['Academic Homepage', 'https://github.com/luost26/academic-homepage'],
+      researcher: ['Researcher', 'https://github.com/ojroques/hugo-researcher']
+    };
+    const theme = [params.get('theme'), document.documentElement.dataset.theme]
+      .find(key => Object.hasOwn(layouts, key)) || 'modern';
+    document.documentElement.dataset.theme = theme;
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/layouts.css">
+  <link rel="stylesheet" href="assets/css/modern.css">
+  <script defer src="assets/js/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ page.name_en | jsonify }},
+    "alternateName": {{ page.name_zh | jsonify }},
+    {% if current %}
+    "jobTitle": {{ current.role_en | jsonify }},
+    "worksFor": {"@type": "Organization", "name": {{ current.name_en | markdownify | strip_html | strip | jsonify }}, "url": {{ current.url_zh | default: current.url_en | jsonify }}},
+    {% endif %}
+    "alumniOf": [
+      {% for school in schools %}
+      {"@type": "UniversityOrCollege", "name": {{ school.name_en | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "sameAs": [{{ page.github | jsonify }}, {{ page.orcid | jsonify }}]
+  }
+  </script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+  </symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 8v8m12-7q0 5-6 5t-6 2"/></symbol>
+  <symbol id="research-id" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 11v5m0-8v.2m4 0h1a4 4 0 0 1 0 8h-1z"/></symbol>
+  </svg>
+  <a class="skip" href="#about"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+  <div class="masthead">
+    <div class="bar-inner">
+      <a href="#about" class="brand">{{ page.name_en | escape }}</a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">
+        <span><span class="en">Menu</span><span class="zh">目录</span></span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about"><span class="en">About</span><span class="zh">简介</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="zh">代表论文</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+        <a href="#education"><span class="en">Education</span><span class="zh">教育背景</span></a>
+      </nav>
+      <button class="language" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="page" id="about">
+    <div class="profile">
+      <img class="portrait" src="{{ page.photo | escape }}" width="1254" height="1254" alt="{{ page.name_en | escape }} ({{ page.name_zh | escape }})">
+      <header class="bio">
+        <h1 class="name" id="name">{{ page.name_en | escape }} <span class="native-name" lang="zh-CN">{{ page.name_zh | escape }}</span></h1>
+        {% if current %}
+        <p class="role">
+          <span class="en">{{ current.role_en | escape }}<span class="at"> at </span>{% if current.url_en %}<a href="{{ current.url_en | escape }}">{{ current.name_en | escape }}</a>{% else %}{{ current.name_en | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</span>
+          <span class="zh">{{ current.role_zh | escape }}<span class="at"> · </span>{% if current.url_zh %}<a href="{{ current.url_zh | escape }}">{{ current.name_zh | escape }}</a>{% else %}{{ current.name_zh | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</span>
+          {% if current.focus_en %}<span class="focus"><span class="en">{{ current.focus_en | escape }}</span><span class="zh">{{ current.focus_zh | escape }}</span></span>{% endif %}
+        </p>
+        {% endif %}
+      </header>
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+        <div class="bio-links">
+          <a href="mailto:{{ page.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">邮箱</span></a>
+          <span class="separator" aria-hidden="true">/</span>
+          <a href="{{ page.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+          <span class="separator" aria-hidden="true">/</span>
+          <a href="{{ page.orcid | escape }}"><svg class="icon" aria-hidden="true"><use href="#research-id"/></svg>ORCID</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="content">
+      <section class="intro" aria-labelledby="about-title">
+        <h2 id="about-title"><span class="en">About</span><span class="zh">个人简介</span></h2>
+        {{ content }}
+      </section>
+
+      <section class="section-header interests" id="interests" aria-labelledby="interests-title">
+        <h2 id="interests-title"><span class="en">Research Interests</span><span class="zh">研究兴趣</span></h2>
+        <ul class="topics">
+          {% for topic in page.interests %}
+          <li><span class="en">{{ topic.en | escape }}</span><span class="zh">{{ topic.zh | escape }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="papers" id="publications" aria-labelledby="publications-title">
+        <h2 id="publications-title"><span class="en">Selected Publications</span><span class="zh">代表论文</span></h2>
+        {% for paper in papers %}
+          {% include publication.html %}
+        {% endfor %}
+      </section>
+
+      <section class="section-header" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title"><span class="en">Experience</span><span class="zh">工作经历</span></h2>
+        {% for entry in jobs %}
+          {% include entry.html %}
+        {% endfor %}
+      </section>
+
+      <section class="section-header" id="education" aria-labelledby="education-title">
+        <h2 id="education-title"><span class="en">Education</span><span class="zh">教育背景</span></h2>
+        {% for entry in schools %}
+          {% include entry.html %}
+        {% endfor %}
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>© {{ site.time | date: "%Y" }} {{ page.name_en | escape }} · <a class="source" href="https://jekyllrb.com/">Jekyll</a></span>
+      <a href="#about"><span class="en">Back to top</span><span class="zh">返回顶部</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+    </footer>
+  </main>
+</body>
+</html>

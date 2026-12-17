@@ -77,7 +77,8 @@ window.addEventListener('load', async () => {
 });
 
 function localize() {
-  document.title = isChinese() ? '苗圃 Pu Miao | 蚂蚁集团' : 'Pu Miao (苗圃) | Ant Group';
+  const titles = document.querySelector('title').dataset;
+  document.title = isChinese() ? titles.zh : titles.en;
   nav.setAttribute('aria-label', isChinese() ? '主要导航' : 'Main');
 }
 

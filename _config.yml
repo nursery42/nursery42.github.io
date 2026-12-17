@@ -1,0 +1,20 @@
+url: https://nursery42.github.io
+theme: null
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+layouts_dir: templates/_layouts
+includes_dir: templates/_includes
+collections_dir: content
+collections:
+  - publications
+  - experience
+  - education
+
+exclude:
+  - README.md
+  - bin
+  - .build
+  - node_modules

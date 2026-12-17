@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+# Keep Bundler and the site's gems local, including on macOS system Ruby.
+export GEM_HOME="$PWD/.build/vendor/tools"
+export BUNDLE_PATH="$PWD/.build/vendor/bundle"
+export BUNDLE_APP_CONFIG="$PWD/.build/bundle-config"
+export BUNDLE_GEMFILE="$PWD/bin/Gemfile"
+export PATH="$GEM_HOME/bin:$PATH"
+version=$(awk '/^BUNDLED WITH$/ {getline; print $1}' "$BUNDLE_GEMFILE.lock")
+if ! gem list -i bundler -v "$version" > /dev/null; then
+  gem install bundler -v "$version" --no-document
+fi
+bundle "_${version}_" check || bundle "_${version}_" install
+exec bundle "_${version}_" exec jekyll serve --safe --strict_front_matter --destination .build/site "$@"

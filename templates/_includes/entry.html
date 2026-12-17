@@ -1,0 +1,15 @@
+<article class="entry" id="{{ entry.slug | escape }}">
+  <h3><span class="en">{{ entry.name_en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="zh">{{ entry.name_zh | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></h3>
+  <span class="years">
+    <time datetime="{{ entry.start }}">{{ entry.start | replace: '-', '.' }}</time>
+    {% if entry.end == 'present' %}
+      – <span class="en">Present</span><span class="zh">至今</span>
+    {% elsif entry.end %}
+      – <time datetime="{{ entry.end }}">{{ entry.end | replace: '-', '.' }}</time>
+    {% endif %}
+  </span>
+  {% if entry.role_en %}
+    <p class="position"><span class="en">{{ entry.role_en | escape }}{% if entry.focus_en %} · {{ entry.focus_en | escape }}{% endif %}</span><span class="zh">{{ entry.role_zh | escape }}{% if entry.focus_zh %} · {{ entry.focus_zh | escape }}{% endif %}</span></p>
+  {% endif %}
+  {{ entry.content | markdownify }}
+</article>

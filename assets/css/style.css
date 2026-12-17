@@ -3,25 +3,32 @@
 @font-face {
   font-family: Lato;
   font-weight: 400;
-  src: url("assets/fonts/lato-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/lato-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: Lato;
   font-weight: 700;
-  src: url("assets/fonts/lato-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/lato-latin-700-normal.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Source Sans";
   font-weight: 200 900;
-  src: url("assets/fonts/source-sans-3.woff2") format("woff2");
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Source Serif";
   font-weight: 200 900;
-  src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+  src: url("../fonts/source-serif-4.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
   font-display: swap;
 }
 :root {
@@ -119,7 +126,7 @@ button:hover, button[aria-expanded=true] { text-decoration: underline; color: va
   gap: 18px;
   font-size: 15px;
 }
-.brand, .menu, .intro h2, .short, .bio-links .icon { display: none; }
+.brand, .menu, .intro h2, .bio-links .icon { display: none; }
 .brand { color: var(--text); font-size: 20px; white-space: nowrap; }
 nav { display: flex; gap: clamp(14px, 2vw, 28px); align-items: center; }
 nav a { color: var(--text-muted); white-space: nowrap; }
@@ -184,7 +191,7 @@ h3 { font-size: 1.04em; font-weight: 700; }
 .entry { row-gap: 0; }
 .entry p { margin-top: .2em; flex-basis: 100%; }
 .entry .position { color: var(--text-muted); }
-.entry .position + p { margin-top: .35em; }
+.entry .position ~ p { margin-top: .35em; }
 .years { margin-left: auto; font-size: .93em; font-variant-numeric: tabular-nums; }
 .advisor { color: var(--text-muted); }
 .site-footer {
@@ -236,8 +243,6 @@ code { font: inherit; }
   .entry h3 { flex: 1; min-width: 53%; }
 }
 @media (max-width: 480px) {
-  .address { display: none; }
-  .short { display: inline; }
   .contact { column-gap: 10px; }
   .resources { gap: 3px 6px; }
   .paper-links > :is(a, button) { padding-block: 3px; }
