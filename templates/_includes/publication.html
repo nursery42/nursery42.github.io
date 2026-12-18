@@ -3,9 +3,16 @@
   <div class="paper-info">
     <h3 class="papertitle" lang="en">{% if paper.paper %}<a href="{{ paper.paper | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
     <p class="paper-authors" lang="en">{{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {% if paper.venue or paper.venue_en or paper.venue_zh or paper.year %}
     <div class="paper-venue">
-      <em>{% if paper.venue_en or paper.venue_zh %}<span class="en">{{ paper.venue_en | default: paper.venue | escape }}</span><span class="zh">{{ paper.venue_zh | default: paper.venue | escape }}</span>{% else %}{{ paper.venue | escape }}{% endif %}</em>{% if paper.year %}, <time datetime="{{ paper.year }}">{{ paper.year }}</time>{% endif %}
+      {% if paper.venue_en or paper.venue_zh %}
+        <em><span class="en">{{ paper.venue_en | default: paper.venue | escape }}</span><span class="zh">{{ paper.venue_zh | default: paper.venue | escape }}</span></em>{% if paper.year %}, {% endif %}
+      {% elsif paper.venue %}
+        <em>{{ paper.venue | escape }}</em>{% if paper.year %}, {% endif %}
+      {% endif %}
+      {% if paper.year %}<time datetime="{{ paper.year }}">{{ paper.year }}</time>{% endif %}
     </div>
+    {% endif %}
     {% assign resources = "paper,arxiv,code,project,dataset,summary,bibtex" | split: "," %}
     {% assign separator = false %}
     <div class="paper-links resources">

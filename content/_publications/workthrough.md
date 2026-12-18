@@ -2,9 +2,6 @@
 order: 10
 title: "WorkThrough-Bench: Benchmarking Agents on Long-Horizon Productivity Work"
 authors: "Xin Gao, …, **Pu Miao**, …, Xuezhi Cao"
-venue: In review
-venue_en: Under review at ICLR 2027
-venue_zh: 已投稿至 ICLR 2027，审稿中
 ---
 
 WorkThrough-Bench evaluates whether agents can carry earlier findings and constraints into later stages of app development, deep research, and document preparation. For example, when a forecast changes, the agent must update the spreadsheet, the chart, and the recommendations consistently.
